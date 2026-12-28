@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Скрита страница като /kadar: не е свързана от портфолиото и не се показва в търсачките -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Vihar: вентилатори и RGB за Windows на едно място. Три режима, криви и 20 готови светлинни комбинации.">
+<meta name="theme-color" content="#0E0F12">
+<title>Vihar — вентилатори и RGB</title>
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:title" content="Vihar — вентилатори и RGB за Windows">
+<meta property="og:description" content="Три режима, криви за всеки вентилатор и 20 готови светлинни комбинации.">
+<meta property="og:image" content="https://nicolapetkov.com/vihar/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E0F12; --rail: #121418; --surface: #17191E; --line: #2A2E37;
+  --text: #F4F2EE; --muted: #9A9EA8; --faint: #62666F;
+  --accent: #FF3B3B; --ok: #45D49A;
+  --ember: linear-gradient(135deg, #FF6A5C 0%, #FF2B2B 55%, #D4002A 100%);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { max-width: 100%; height: auto; display: block; } /* height:auto — иначе width/height атрибутите сплескват снимката */
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Горе: само името (без меню — страницата е една) */
+.top { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+.top img { width: 36px; height: 36px; border-radius: 10px; }
+.top b { font-size: 18px; letter-spacing: -0.01em; }
+.top span { color: var(--faint); font-size: 13px; }
+.badge { margin-left: 6px; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  color: #B9A8FF; background: #2B1F5A; border: 1px solid #7C5CFF; }
+
+/* Hero */
+.hero { position: relative; padding: 56px 0 40px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+.hero::before { content: ""; position: absolute; inset: -40px -20vw auto auto; width: 620px; height: 620px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,43,43,0.22), transparent 70%); filter: blur(10px); z-index: -1; }
+h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 800; }
+h1 em { font-style: normal; background: var(--ember); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); font-size: 18px; max-width: 30em; margin: 0 0 28px; }
+
+.dl { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 14px; text-decoration: none;
+  background: var(--ember); color: #fff; font-weight: 700; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(255,43,43,0.6);
+  transition: transform .15s ease, box-shadow .15s ease; }
+.dl:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(255,43,43,0.75); }
+.dl:active { transform: translateY(0); }
+.dl svg { width: 20px; height: 20px; }
+.meta { margin-top: 14px; color: var(--faint); font-size: 13.5px; }
+.meta b { color: var(--muted); font-weight: 600; }
+
+.shot { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: var(--surface);
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.02); }
+
+/* Какво прави */
+section { padding: 44px 0; }
+h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card i { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; margin-bottom: 14px;
+  background: rgba(255,43,43,0.12); color: var(--accent); font-style: normal; }
+.card i svg { width: 20px; height: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+kbd { font: 600 12px/1 Inter, sans-serif; padding: 3px 6px; border-radius: 6px; background: #2b1c1e; color: #FF9A94; border: 1px solid rgba(255,43,43,0.35); }
+
+.player { margin-top: 28px; }
+
+/* Инсталиране */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+.step { position: relative; background: var(--rail); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 64px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--ember); color: #fff; }
+.step h3 { margin: 0 0 4px; font-size: 16px; }
+.step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.note { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(255,181,71,0.07); border: 1px solid rgba(255,181,71,0.25); color: #E9D3AE; font-size: 14.5px; }
+
+/* Какво е новото */
+.news { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.news h3 { margin: 0 0 10px; font-size: 16px; }
+.news ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.news li { margin: 4px 0; }
+.req { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14.5px; margin-top: 18px; }
+.req span::before { content: "•"; color: var(--accent); margin-right: 8px; }
+
+footer { padding: 36px 0 48px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); margin-top: 24px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 24px; }
+  .grid, .steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .dl { transition: none; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.two figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 14.5px; margin-top: 12px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 880px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="icon.png" alt="" width="36" height="36">
+    <div><b>Vihar</b><br><span>вентилатори и RGB за Windows</span></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Тих, когато работиш. <em>Вихър, когато играеш.</em></h1>
+      <p class="lead">Vihar управлява вентилаторите и светлините на компютъра от едно място. Избираш режим, а оборотите следват температурата сами.</p>
+      <a class="dl" href="#kakvo">Виж какво може</a>
+      <div class="meta"><b>Версия 0.3.0</b> · Windows 10/11</div>
+    </div>
+    <div class="shot"><img src="home.png" alt="Началният екран на Vihar в режим Мощен: температури, обороти на вентилаторите и осветление" width="1770" height="1230"></div>
+  </div>
+
+  <section id="kakvo">
+    <h2>Какво прави</h2>
+    <p class="sub">Една програма за охлаждането и за светлините.</p>
+    <div class="grid">
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></i>
+        <h3>Три режима</h3><p>Тих, Нормален и Мощен. Сменяш ги с <kbd>Ctrl+Alt+F1</kbd>, <kbd>F2</kbd> и <kbd>F3</kbd>, без да излизаш от играта.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16c5 0 6-10 16-11"/><circle cx="11" cy="11" r="1.5"/></svg></i>
+        <h3>Твоите криви</h3><p>Всяка група вентилатори има крива за всеки режим. Влачиш точките и веднага виждаш къде си.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></i>
+        <h3>Температури на живо</h3><p>Процесор, видеокарта и дъно на един екран, заедно с оборотите на всеки вентилатор.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>
+        <h3>20 готови комбинации</h3><p>От Неонов поток до Полярно сияние. Нагласяш и своя с два цвята, ефект и скорост.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></i>
+        <h3>Предупреждава при прегряване</h3><p>Стигне ли процесорът или видеокартата 85&nbsp;°C, светлините мигат в червено, докато се охлади.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i>
+        <h3>Пази компютъра</h3><p>Помпата не пада под 70%. Когато спреш Vihar, управлението на вентилаторите се връща на BIOS.</p></div>
+    </div>
+    <div class="two">
+      <figure><div class="shot"><img src="light.png" alt="Осветление: рисунка на кутията и 20 готови комбинации" width="1770" height="1230" loading="lazy"></div><figcaption>Рисунката на кутията показва ефекта, преди да погледнеш под бюрото.</figcaption></figure>
+      <figure><div class="shot"><img src="curves.png" alt="Криви: обороти според температурата и списък с вентилаторите" width="1770" height="1230" loading="lazy"></div><figcaption>Крива за всяка група. „Провери“ завърта вентилатора, за да чуеш кой е.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>С какво работи</h2>
+    <p class="sub">Vihar е правен за един конкретен компютър и поддръжката на друг хардуер тепърва расте.</p>
+    <div class="req"><span>Windows 10 или 11, 64-bit</span><span>Вентилатори, вързани към дъното, и вентилаторите на видеокартата</span><span>Светлини: Gigabyte RGB Fusion и RAM Corsair Dominator Titanium</span></div>
+    <div class="note"><b>На друг компютър може да не открие всичко.</b> Вентилатори през отделен USB контролер и светлини от други марки още не се поддържат. На нов компютър Vihar първо предлага настройките и не поема нищо, докато не ги потвърдиш.</div>
+  </section>
+
+  <footer>Направен от <a href="/">Nicola Petkov</a>.</footer>
+</div>
+</body>
+</html>
