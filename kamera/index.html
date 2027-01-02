@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Скрита страница като /kadar и /vihar: не е свързана от портфолиото и не се показва в търсачките -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Kamera за Windows: сменя фона зад теб, добавя ефекти и надписи и праща картината в Discord, Zoom, Teams и OBS.">
+<meta name="theme-color" content="#101217">
+<title>Kamera: друг фон и ефекти за уеб камерата</title>
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:title" content="Kamera: друг фон и ефекти за уеб камерата">
+<meta property="og:description" content="Сменя фона зад теб, добавя ефекти и надписи и праща картината в Discord, Zoom, Teams и OBS.">
+<meta property="og:image" content="https://nicolapetkov.com/kamera/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:url" content="https://nicolapetkov.com/kamera/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #101217; --rail: #15181F; --surface: #1B1E26; --line: #2C303B;
+  --text: #F2F0EA; --muted: #A3A7B2; --faint: #7B808D;
+  --accent: #FF8A3D; --ink: #1A1008;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); }
+
+.top { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+.top img { width: 36px; height: 36px; border-radius: 10px; }
+.top b { font-size: 18px; letter-spacing: -0.01em; }
+.top span { color: var(--faint); font-size: 13px; }
+
+.hero { position: relative; padding: 48px 0 40px; display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; }
+.hero::before { content: ""; position: absolute; inset: -60px -20vw auto auto; width: 680px; height: 680px; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(255,138,61,0.17), transparent 70%); }
+h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 800; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { color: var(--muted); font-size: 18px; max-width: 31em; margin: 0 0 28px; }
+.dl { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 14px; text-decoration: none;
+  background: var(--accent); color: var(--ink); font-weight: 700; font-size: 17px; transition: transform .15s ease, background-color .15s ease; }
+@media (hover: hover) { .dl:hover { background: #FF9C5B; } }
+.dl:active { transform: scale(.98); }
+.dl svg { width: 20px; height: 20px; }
+.meta { margin-top: 14px; color: var(--faint); font-size: 13.5px; }
+.meta b { color: var(--muted); font-weight: 600; }
+.shot { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #14161C; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.8); }
+
+section { padding: 48px 0; }
+h2 { font-size: 30px; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 28px; max-width: 44em; }
+
+/* преди и след */
+.pair { position: relative; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; aspect-ratio: 16 / 9; background: #14161C; --at: 50%; touch-action: pan-y; user-select: none; }
+.pair img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pair .old { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.pair::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.grip { position: absolute; top: 50%; left: var(--at); width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--text); color: #15181F; display: grid; place-items: center; pointer-events: none; z-index: 2; }
+.grip svg { width: 22px; height: 22px; }
+.pair input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; }
+.pair:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tag { position: absolute; bottom: 14px; padding: 5px 11px; border-radius: 8px; background: rgba(16,18,23,0.78); font-size: 13.5px; font-weight: 600; z-index: 1; pointer-events: none; }
+.tag.a { left: 14px; } .tag.b { right: 14px; }
+.looks { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.looks button { font: 600 14.5px/1 Inter, sans-serif; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; min-height: 44px; cursor: pointer; transition: color .15s ease, background-color .15s ease; }
+@media (hover: hover) { .looks button:hover { color: var(--text); } }
+.looks button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #15181F; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card i { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; margin-bottom: 14px; background: rgba(255,138,61,0.13); color: var(--accent); font-style: normal; }
+.card i svg { width: 20px; height: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.fx { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fx img { width: 100%; border-radius: 10px; }
+.fx span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; text-align: center; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--faint); font-weight: 500; font-size: 13.5px; padding: 0 12px 10px 0; }
+td { padding: 13px 12px 13px 0; border-top: 1px solid var(--line); color: var(--muted); }
+td:first-child { color: var(--text); }
+caption { caption-side: bottom; text-align: left; color: var(--faint); font-size: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+th:not(:first-child), td:not(:first-child) { text-align: right; padding-right: 0; padding-left: 12px; white-space: nowrap; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; background: var(--rail); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 66px; }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--accent); color: var(--ink); }
+.steps h3 { margin: 0 0 4px; font-size: 16px; }
+.steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.note { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(255,181,71,0.07); border: 1px solid rgba(255,181,71,0.25); color: #E9D3AE; font-size: 14.5px; }
+
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { padding: 17px 0; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary svg { width: 18px; height: 18px; flex: none; color: var(--faint); transition: transform .18s ease; }
+details[open] summary svg { transform: rotate(45deg); }
+details p { margin: 0 0 18px; color: var(--muted); max-width: 46em; }
+
+footer { padding: 32px 0 max(48px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 13.5px; border-top: 1px solid var(--line); margin-top: 24px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 20px; }
+  .two { grid-template-columns: 1fr; gap: 28px; }
+  .fx { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 36px 0; }
+  .dl { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) { .fx { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dl, .looks button, summary svg { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="icon.png" alt="" width="36" height="36">
+    <div><b>Kamera</b><br><span>фон и ефекти за уеб камерата</span></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Стаята остава <em>извън кадър.</em></h1>
+      <p class="lead">Kamera сменя фона зад теб, добавя ефекти и надписи и праща картината в Discord, Zoom, Teams и OBS. Стои до часовника и се включва сама, щом някоя програма отвори камерата.</p>
+      <a class="dl" id="dl" href="https://github.com/npetkkov/kamera/releases/latest/download/KameraSetup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        Свали за Windows
+      </a>
+      <div class="meta" id="meta"><b>Версия 2.0</b> · Windows 10 и 11 · безплатно</div>
+    </div>
+    <div class="shot"><img src="home.jpg" alt="Прозорецът на Kamera: жива картина със сменен фон и табелка с име, а вдясно изборът на фон" width="1980" height="1125" fetchpriority="high"></div>
+  </div>
+
+  <section>
+    <h2>Плъзни и сравни</h2>
+    <p class="sub">Вляво е картината от обикновена камера, вдясно е това, което виждат другите.</p>
+    <div class="pair" id="pair">
+      <img id="after" src="night.jpg" alt="Същият човек с друг фон" width="1280" height="720" loading="lazy">
+      <img class="old" src="before.jpg" alt="Картината направо от камерата, със стаята отзад" width="1280" height="720" loading="lazy">
+      <span class="tag a">Преди</span><span class="tag b">С Kamera</span>
+      <span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+      <input id="slide" type="range" min="0" max="100" value="50" aria-label="Колко от старата картина да се вижда">
+    </div>
+    <div class="looks" role="group" aria-label="Какво да покаже">
+      <button type="button" data-pic="night" aria-pressed="true">Друг фон</button>
+      <button type="button" data-pic="bokeh" aria-pressed="false">Размазан фон</button>
+      <button type="button" data-pic="name" aria-pressed="false">Име и час</button>
+      <button type="button" data-pic="comic" aria-pressed="false">Комикс</button>
+      <button type="button" data-pic="outline" aria-pressed="false">Контур</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Какво може</h2>
+    <p class="sub">Всичко се вижда на живо, докато го нагласяш.</p>
+    <div class="grid">
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L6 20"/></svg></i>
+        <h3>Фон по избор</h3><p>Картина, видео, GIF, един цвят или размазване като с фотоапарат. Осем фона са вътре, а твоите се добавят с един клик.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10.5" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></svg></i>
+        <h3>Следва те</h3><p>Кадърът се мести и приближава с теб. Станеш ли, картонът „Връщам се след малко“ излиза сам.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>
+        <h3>Светлина и кожа</h3><p>Изсветлява тъмна стая, маха зърното, изглажда кожата и напасва цвета ти към новия фон.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></i>
+        <h3>Маски за лицето</h3><p>Корона, очила, мустаци, рога, коледна шапка или скрито лице. Стоят на място, докато се движиш.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></i>
+        <h3>Име, час и лого</h3><p>Табелка с името ти, часовник и твое лого върху картината, на мястото, което избереш.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></i>
+        <h3>Жест с ръка</h3><p>Изпънеш ли ръка право към камерата, тръгва марш. Сменяш звука с твой или изключваш жеста с едно копче.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7 12.5a7.5 7.5 0 0 1 10 0"/><path d="M12 17h.01M3 3l18 18"/></svg></i>
+        <h3>Пауза и „лоша връзка“</h3><p>Спираш картината, замразяваш я или се правиш, че интернетът насича.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg></i>
+        <h3>Профили и клавиши</h3><p>Запазваш целия вид с име и го връщаш с един клик. Бързите клавиши работят и докато играеш.</p></div>
+      <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 18M20 6L8.5 16.2"/></svg></i>
+        <h3>Снимка и изрязване</h3><p>Пазиш целия кадър или само себе си, без фон, като PNG.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Четиринайсет ефекта</h2>
+    <p class="sub">На цялата картина, само на теб или само на фона.</p>
+    <ul class="fx">
+      <li><img src="fx-film.jpg" alt="" width="300" height="198" loading="lazy"><span>Кино</span></li>
+      <li><img src="fx-bw.jpg" alt="" width="300" height="198" loading="lazy"><span>Черно-бяло</span></li>
+      <li><img src="fx-tape.jpg" alt="" width="300" height="198" loading="lazy"><span>Стара касета</span></li>
+      <li><img src="fx-comic.jpg" alt="" width="300" height="198" loading="lazy"><span>Комикс</span></li>
+      <li><img src="fx-sketch.jpg" alt="" width="300" height="198" loading="lazy"><span>Молив</span></li>
+      <li><img src="fx-neon.jpg" alt="" width="300" height="198" loading="lazy"><span>Неон</span></li>
+      <li><img src="fx-pixel.jpg" alt="" width="300" height="198" loading="lazy"><span>Пиксели</span></li>
+      <li><img src="fx-heat.jpg" alt="" width="300" height="198" loading="lazy"><span>Топлинна</span></li>
+      <li><img src="fx-night.jpg" alt="" width="300" height="198" loading="lazy"><span>Нощно виждане</span></li>
+      <li><img src="fx-glitch.jpg" alt="" width="300" height="198" loading="lazy"><span>Глич</span></li>
+      <li><img src="fx-holo.jpg" alt="" width="300" height="198" loading="lazy"><span>Холограма</span></li>
+      <li><img src="fx-matrix.jpg" alt="" width="300" height="198" loading="lazy"><span>Матрица</span></li>
+      <li><img src="fx-snow.jpg" alt="" width="300" height="198" loading="lazy"><span>Сняг</span></li>
+      <li><img src="fx-mirror.jpg" alt="" width="300" height="198" loading="lazy"><span>Огледало</span></li>
+    </ul>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Не иска силен компютър</h2>
+      <p class="sub" style="margin:0">При първото пускане Kamera пробва видеокартата и процесора и избира най-точното изрязване, което върви гладко. Пуснеш ли игра, сама намалява работата си, а после я връща.</p>
+    </div>
+    <table>
+      <caption>Мерено при 720p с размазан фон. За двата слаби реда процесорът е ограничен до толкова ядра.</caption>
+      <thead><tr><th scope="col">Изрязването върви на</th><th scope="col">Кадри в секунда</th><th scope="col">Заето от процесора</th></tr></thead>
+      <tbody>
+        <tr><td>Видеокарта RTX&nbsp;5080</td><td>60</td><td>2%</td></tr>
+        <tr><td>Вградена графика, 4&nbsp;ядра</td><td>30</td><td>12%</td></tr>
+        <tr><td>Само процесор, 2&nbsp;ядра</td><td>30</td><td>45%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Инсталиране</h2>
+    <p class="sub">Под минута и без администраторски права.</p>
+    <ol class="steps">
+      <li><h3>Свали и пусни</h3><p>Бутонът горе сваля <b>KameraSetup.exe</b>. Натискаш „Напред“ и чакаш няколко секунди.</p></li>
+      <li><h3>Рестартирай Discord</h3><p>Остави отметката на последния екран. Discord търси нови камери само когато тръгва.</p></li>
+      <li><h3>Избери „Kamera“</h3><p>В Discord: Настройки, Глас и видео, Камера. В Zoom, Teams и OBS изборът също е в настройките за видео.</p></li>
+    </ol>
+    <div class="note"><b>Windows може да каже „Windows protected your PC“.</b> Програмата е нова и още не е подписана. Натисни <b>More info</b>, после <b>Run anyway</b>. Нужно е само първия път.</div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:18px">Често задавани въпроси</h2>
+    <details><summary>Праща ли картината ми някъде?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Не. Всичко се смята на твоя компютър и Kamera не се свързва с интернет. Картината отива само в програмата, в която си избрал камерата.</p></details>
+    <details><summary>Discord не показва камерата „Kamera“<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Отвори Kamera, натисни зъбното колело и после „Рестартирай Discord“. Ако си в разговор, той ще прекъсне.</p></details>
+    <details><summary>Другите чуват ли марша?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Той свири при теб. За да отиде и в разговора, трябва виртуален аудио кабел, например VB-CABLE: избираш го в Kamera като изход за звука, а в Discord като микрофон.</p></details>
+    <details><summary>Как да я махна?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>От „Инсталирани приложения“ в Windows, като всяка друга програма. Виртуалната камера се маха заедно с нея.</p></details>
+  </section>
+
+  <footer>
+    Направена от <a href="/">Nicola Petkov</a>. Кодът е отворен под GPL-3.0 и е <a href="https://github.com/npetkkov/kamera">в GitHub</a>. Хората на снимките не съществуват, създадени са с изкуствен интелект.
+  </footer>
+</div>
+
+<script>
+// Преди и след: плъзгачът мести границата, копчетата сменят дясната картина
+const pair = document.getElementById('pair'), slide = document.getElementById('slide'), after = document.getElementById('after');
+const put = () => pair.style.setProperty('--at', slide.value + '%');
+slide.addEventListener('input', put); put();
+const buttons = [...document.querySelectorAll('.looks button')];
+for (const b of buttons) b.addEventListener('click', () => {
+  for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+  after.src = b.dataset.pic + '.jpg';
+  if (+slide.value > 70) { slide.value = 50; put(); }
+});
+// Версия, дата и размер от последното издание в GitHub. Бутонът работи и без това.
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/npetkkov/kamera/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const rel = await r.json(), exe = (rel.assets || []).find((a) => a.name === 'KameraSetup.exe'), d = new Date(rel.published_at);
+    const b = document.createElement('b'); b.textContent = 'Версия ' + (rel.tag_name || '').replace(/^v/, '');
+    document.getElementById('meta').replaceChildren(b, ' · ' + d.toLocaleDateString('bg-BG', { day: 'numeric', month: 'long', year: 'numeric' }) + (exe ? ' · ' + Math.round(exe.size / 1048576) + ' MB' : '') + ' · Windows 10 и 11 · безплатно');
+  } catch { /* няма връзка с GitHub */ }
+})();
+</script>
+</body>
+</html>
